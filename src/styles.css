@@ -1,0 +1,172 @@
+* { box-sizing: border-box; }
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #252a25;
+  background: #f5f3ec;
+}
+
+body { margin: 0; min-width: 320px; }
+button { font: inherit; }
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f3ec;
+}
+
+.topbar {
+  min-height: 78px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(245, 243, 236, 0.96);
+  border-bottom: 1px solid rgba(37, 42, 37, 0.1);
+  z-index: 2;
+}
+
+.brand {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+.subtitle {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #6d716b;
+}
+
+.login-button {
+  border: 1px solid #c9cbc3;
+  background: #fffdf8;
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: #343833;
+  cursor: pointer;
+}
+
+.map-placeholder {
+  position: relative;
+  flex: 1;
+  min-height: calc(100vh - 150px);
+  overflow: hidden;
+  background: #dfe3d8;
+}
+
+.map-grid {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(28deg, transparent 48%, rgba(255,255,255,.8) 49%, rgba(255,255,255,.8) 50%, transparent 51%),
+    linear-gradient(118deg, transparent 48%, rgba(255,255,255,.7) 49%, rgba(255,255,255,.7) 50%, transparent 51%),
+    linear-gradient(rgba(117,127,112,.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(117,127,112,.16) 1px, transparent 1px);
+  background-size: 260px 180px, 320px 220px, 46px 46px, 46px 46px;
+  transform: rotate(-5deg);
+}
+
+.map-label {
+  position: absolute;
+  color: rgba(50, 57, 49, .55);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.map-label-one { top: 35%; left: 42%; }
+.map-label-two { top: 55%; left: 57%; }
+
+.map-marker {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.18));
+}
+.marker-1 { top: 25%; left: 30%; }
+.marker-2 { top: 43%; left: 48%; }
+.marker-3 { top: 34%; left: 64%; }
+.marker-4 { top: 61%; left: 37%; }
+.marker-5 { top: 52%; left: 70%; }
+
+.tree-marker {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.85);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.tree-marker-gray { color: #8c9089; background: #bfc2bc; }
+.tree-marker-pink { color: #b64c72; background: #e5a4b9; }
+.tree-marker-yellow { color: #b98b00; background: #f1d66f; }
+.tree-marker-white { color: #d8d8d2; background: #faf9f3; }
+.tree-marker-green { color: #397348; background: #82a985; }
+
+.map-message {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(255,253,248,.86);
+  color: #646960;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.bottom-nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 54px;
+  background: #fffdf8;
+  border-top: 1px solid rgba(37,42,37,.1);
+  z-index: 3;
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #858a82;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.nav-item span { font-size: 22px; line-height: 20px; }
+.nav-item small { font-size: 10px; }
+.nav-item.active { color: #365d3f; }
+
+.add-button {
+  width: 54px;
+  height: 54px;
+  margin-top: -25px;
+  border: 4px solid #fffdf8;
+  border-radius: 50%;
+  background: #365d3f;
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+  box-shadow: 0 5px 15px rgba(34,48,37,.2);
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .topbar { min-height: 68px; padding: 13px 14px; }
+  .brand { font-size: 17px; }
+  .subtitle { font-size: 9px; }
+  .login-button { padding: 8px 10px; font-size: 11px; }
+  .map-placeholder { min-height: calc(100vh - 140px); }
+  .bottom-nav { gap: 44px; }
+}
