@@ -5,14 +5,14 @@ import { categories, cityCenter } from './trees'
 
 const coords = p => [p.lat, p.lng]
 
-export default function Map({ trees, position, draft, onPick, onSelect, onLocate, recenter, locating }) {
+export default function Map({ trees, position, draft, onPick, onSelect, onLocate, onCenter, recenter, locating }) {
   const element = useRef(null)
   const map = useRef(null)
   const treeLayer = useRef(null)
   const positionLayer = useRef(null)
   const draftLayer = useRef(null)
   const callbacks = useRef({})
-  callbacks.current = { onPick, onSelect, drafting: Boolean(draft) }
+  callbacks.current = { onPick, onSelect, onCenter, drafting: Boolean(draft) }
 
   useEffect(() => {
     const m = L.map(element.current, { zoomControl: false }).setView(cityCenter, 14)
@@ -27,6 +27,7 @@ export default function Map({ trees, position, draft, onPick, onSelect, onLocate
     m.on('click', e => {
       if (callbacks.current.drafting) callbacks.current.onPick(e.latlng)
     })
+    m.on('moveend', () => { const c = m.getCenter(); callbacks.current.onCenter({ lat: c.lat, lng: c.lng }) })
     const observer = new ResizeObserver(() => m.invalidateSize())
     observer.observe(element.current)
     return () => { observer.disconnect(); m.remove(); map.current = null }
@@ -67,6 +68,10 @@ export default function Map({ trees, position, draft, onPick, onSelect, onLocate
     if (recenter && position && map.current) map.current.setView(coords(position), Math.max(map.current.getZoom(), 17))
     // Recenter somente por solicitação explícita ou primeira posição.
   }, [recenter])
+
+  useEffect(() => {
+    if (draft && map.current && !map.current.getBounds().contains(coords(draft))) map.current.panTo(coords(draft))
+  }, [Boolean(draft)])
 
   useEffect(() => {
     const layer = draftLayer.current

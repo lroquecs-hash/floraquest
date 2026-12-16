@@ -24,6 +24,7 @@ export default function App() {
   const [user, setUser] = useState(null)
   const [authReady, setAuthReady] = useState(!supabase)
   const [position, setPosition] = useState(null)
+  const [mapCenter, setMapCenter] = useState({ lat: cityCenter[0], lng: cityCenter[1] })
   const [recenter, setRecenter] = useState(0)
   const [locating, setLocating] = useState(false)
   const [gpsError, setGpsError] = useState('')
@@ -85,6 +86,7 @@ export default function App() {
         setPosition(null)
       } else {
         setGpsError('Não foi possível obter a posição agora. Você pode marcar manualmente.')
+        setPosition(null)
         if (watch.current !== null) navigator.geolocation.clearWatch(watch.current)
         watch.current = null
       }
@@ -109,7 +111,7 @@ export default function App() {
     if (draft || saving) return
     if (supabase && !user) { setMessage('Entre com Google para registrar uma descoberta.'); return }
     setSelected(null); setPhoto(null); setConsent(false); setMessage('')
-    setDraft(newDraft(position))
+    setDraft(newDraft(position || mapCenter))
   }
   function cancel() {
     if (saving) return
@@ -153,7 +155,7 @@ export default function App() {
       {supabase ? <button className="login-button" disabled={!authReady || saving || !!draft} onClick={user ? signOut : signIn}>{user ? 'Sair' : 'Entrar com Google'}</button> : <span className="mode-label">Teste local</span>}
     </header>
     <div className="mode-banner">{supabase ? 'Mapa público e colaborativo' : 'Teste local: os registros ficam apenas neste navegador.'} {loading && ' Carregando…'}</div>
-    <Map trees={trees} position={position} draft={draft} onPick={pick} onSelect={setSelected} onLocate={locate} recenter={recenter} locating={locating} />
+    <Map trees={trees} position={position} draft={draft} onPick={pick} onSelect={setSelected} onLocate={locate} onCenter={setMapCenter} recenter={recenter} locating={locating} />
     {gpsError && <div className="notice" role="status">{gpsError}</div>}
     {message && <div className="notice" role="status">{message}<button onClick={() => setMessage('')} aria-label="Fechar mensagem">×</button></div>}
     {draft && <form className="sheet" onSubmit={submit}>
